@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskTrack is a simple, friendly student planner for organizing assignments, deadlines, and study sessions.">
+  <title>TaskTrack — Make Room for What Matters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="TaskTrack home">
+        <span class="brand-mark">t.</span><span>tasktrack</span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon">▤</span> My tasks <span class="nav-count" id="navTaskCount">0</span></a>
+        <a class="nav-link" href="#focus"><span class="nav-icon">◷</span> Focus room</a>
+        <a class="nav-link" href="#about"><span class="nav-icon">✳</span> About</a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="mini-spark">✦</div>
+        <p class="sidebar-card-title">Little steps add up.</p>
+        <p class="sidebar-card-copy">Keep showing up. Your future self will thank you.</p>
+        <div class="progress-track"><span></span></div>
+        <small>Your progress starts here</small>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="avatar">S</div>
+        <div><strong>Student space</strong><small>Personal workspace</small></div>
+        <span class="more-dots">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><span class="top-avatar">S</span></div>
+      </header>
+
+      <section class="welcome-section">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+          <h1>Make room for<br><span>what matters.</span></h1>
+          <p class="welcome-copy">A little planning goes a long way. Let's make today count.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+          <div class="art-note"><span>✦</span><strong>You've got this!</strong><small>One task at a time.</small></div>
+          <div class="art-star star-one">✳</div><div class="art-star star-two">✦</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task summary">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon lavender">▤</span><span class="stat-caption">ALL TASKS</span></div>
+          <div class="stat-number" id="totalTasks">0</div><p>Tasks in your list</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon peach">◷</span><span class="stat-caption">IN PROGRESS</span></div>
+          <div class="stat-number" id="pendingTasks">0</div><p>Still to work on</p>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon mint">✓</span><span class="stat-caption">COMPLETED</span></div>
+          <div class="stat-number" id="completedTasks">0</div><p>You've made progress</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel tasks-panel" id="tasks">
+          <div class="panel-heading">
+            <div><p class="eyebrow">STAY ON TOP OF IT</p><h2>My tasks <span class="heading-spark">✦</span></h2></div>
+            <button class="primary-button" id="openTaskForm">＋ Add a task</button>
+          </div>
+          <form class="task-form hidden" id="taskForm">
+            <div class="form-row">
+              <label class="field-label" for="taskTitle">Task name</label>
+              <input id="taskTitle" name="taskTitle" type="text" maxlength="70" placeholder="e.g. Finish my programming activity" required>
+            </div>
+            <div class="form-row form-row-split">
+              <div><label class="field-label" for="taskCategory">Category</label>
+                <select id="taskCategory"><option>School</option><option>Personal</option><option>Project</option><option>Other</option></select></div>
+              <div><label class="field-label" for="taskDate">Due date</label><input id="taskDate" type="date"></div>
+            </div>
+            <div class="form-actions"><button type="button" class="text-button" id="cancelTask">Cancel</button><button class="primary-button" type="submit">Save task</button></div>
+          </form>
+          <div class="task-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Filter tasks">
+              <button class="filter-button active" data-filter="all">All</button>
+              <button class="filter-button" data-filter="active">To do</button>
+              <button class="filter-button" data-filter="completed">Done</button>
+            </div>
+            <span class="task-hint" id="taskHint">Your list is ready</span>
+          </div>
+          <div class="task-list" id="taskList" aria-live="polite">
+            <div class="empty-state"><span>✦</span><strong>Your task list is waiting.</strong><p>Add your first task and take it from there.</p></div>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <section class="panel focus-panel" id="focus">
+            <p class="eyebrow">TAKE A BREATHER</p>
+            <h2>Focus room</h2>
+            <p class="focus-copy">Give one thing your attention. You don't have to do everything at once.</p>
+            <div class="timer-wrap">
+              <div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><small>MINUTES</small></div></div>
+            </div>
+            <div class="timer-controls"><button class="primary-button" id="timerStart">Start focus</button><button class="round-button" id="timerReset" aria-label="Reset timer">↺</button></div>
+            <div class="timer-note" id="timerNote">A focused 25-minute session</div>
+          </section>
+          <section class="quote-card">
+            <span class="quote-mark">“</span>
+            <p>Progress is still progress, even when it's slow.</p>
+            <small>A NOTE TO YOURSELF</small>
+          </section>
+        </div>
+      </section>
+
+      <section class="about-strip" id="about">
+        <div><span class="about-icon">✿</span><div><h3>Planning that feels lighter.</h3><p>TaskTrack helps students keep assignments, personal goals, and study time in one simple space.</p></div></div>
+        <a href="#home" class="back-top">Back to top ↑</a>
+      </section>
+      <footer>Made for focused days and fresh starts. <span>© <span id="year"></span> TaskTrack</span></footer>
+    </main>
+  </div>
+</body>
+</html>
